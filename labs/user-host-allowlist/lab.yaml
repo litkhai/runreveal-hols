@@ -1,0 +1,9 @@
+# Lab contract: ../../tools/lab.schema.md. Not published to the notes site until the owner chooses (web).
+verified_on: "ClickHouse Cloud 26.8.1.969, ap-northeast-2; RunReveal console 830a73a (2026-12-06)"
+web: false
+category: runreveal
+title_ko: "RunReveal 사용자를 접속 주소로 제한하기"
+summary_ko: "runreveal 사용자를 query_log에 보인 us-east-2 주소로만 제한하고, 그동안 수집과 콘솔 조회가 계속되는지 session_log와 query_log로 확인합니다."
+title_en: "RunReveal user host allowlist"
+summary_en: "Restrict the runreveal user to the us-east-2 addresses seen in query_log, then check with session_log and query_log that ingest and console queries keep working."
+tags: [security, cloud-architecture]

@@ -30,6 +30,8 @@ synthetic attack data.
 | [ingest-storage](labs/ingest-storage/) | 2 | First two days of two real sources: rows, bytes, parts, the 30-day backfill, and a threat feed that writes about 20× what it keeps |
 | [query-shapes](labs/query-shapes/) | 3 | Every SELECT RunReveal sent, one chat question followed as SQL, and a `sourceType` view vs `rawLog` `LIKE`/`ILIKE` |
 | [data-path](labs/data-path/) | 5 | Inserts and console queries reach the destination from AWS `us-east-2`, wherever the destination is |
+| [destination-access](labs/destination-access/) | 6 | RunReveal's grants match the vendor's list; `ROLE ADMIN` on `*.*`, workspaces as roles and row policies, and schema changes that keep arriving |
+| [user-host-allowlist](labs/user-host-allowlist/) | 7 | The `runreveal` user limited to its `us-east-2` addresses: ingest and console keep working |
 
 Scenario 4 and the parts of 2 and 3 that need more sources are planned in [#1](https://github.com/litkhai/runreveal-hols/issues/1).
 
@@ -89,6 +91,8 @@ AWS CloudTrail)에서 나옵니다. 데모 워크스페이스나 합성 공격 �
 | [ingest-storage](labs/ingest-storage/) | 2 | 실제 소스 두 개의 첫 이틀: 행·바이트·파트, 30일 backfill, 남기는 양의 약 20배를 쓰는 위협 피드 |
 | [query-shapes](labs/query-shapes/) | 3 | RunReveal이 보낸 모든 SELECT, SQL로 따라간 chat 질문 하나, `sourceType` view 대 `rawLog` `LIKE`/`ILIKE` |
 | [data-path](labs/data-path/) | 5 | destination이 어디 있든 insert와 콘솔 쿼리는 AWS `us-east-2`에서 들어온다 |
+| [destination-access](labs/destination-access/) | 6 | RunReveal 권한은 벤더 목록과 같다. `*.*`의 `ROLE ADMIN`, 역할과 row policy로 나눈 워크스페이스, 연결 뒤에도 이어지는 스키마 변경 |
+| [user-host-allowlist](labs/user-host-allowlist/) | 7 | `runreveal` 사용자를 `us-east-2` 주소로 제한해도 수집과 콘솔이 계속 동작한다 |
 
 시나리오 4와, 2·3 중 소스가 더 필요한 부분은 [#1](https://github.com/litkhai/runreveal-hols/issues/1)에 계획이 있습니다.
 
