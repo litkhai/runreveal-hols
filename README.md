@@ -51,6 +51,10 @@ scripts/connect_sources.py --dry-run   # bodies with secrets masked, nothing sen
 scripts/connect_sources.py             # test each source, create it only if the test passes
 ```
 
+**Roles.** The default Operator token got 403 on `/sources/test`; a RunReveal custom role with read and write on
+Sources worked. On the ClickHouse Cloud side a role with `org:view` and `view-activities` was enough. GitHub's audit
+log API is Enterprise only: a free organization answers 404.
+
 The script skips a source with empty values and leaves a source with the same name alone. It
 creates nothing in AWS. For CloudTrail, deploy RunReveal's CloudFormation template first (it
 creates a bucket, an SNS topic and a trail, which cost money), then set `CLOUDTRAIL_BUCKET`.
@@ -111,6 +115,10 @@ AWS CloudTrail)를 연결합니다. `.env.example`을 `.env`로 복사하고 `ch
 scripts/connect_sources.py --dry-run   # 시크릿을 가린 요청 본문만 출력, 전송 안 함
 scripts/connect_sources.py             # 소스마다 test, 통과한 것만 create
 ```
+
+**역할.** 기본 Operator 토큰은 `/sources/test`에서 403이었고, Sources 읽기·쓰기를 준 RunReveal custom role로
+됐습니다. ClickHouse Cloud 쪽은 `org:view`와 `view-activities`만 준 역할로 충분했습니다. GitHub audit log API는
+Enterprise 전용이라 무료 조직은 404를 돌려줍니다.
 
 값이 빈 소스는 건너뛰고, 같은 이름의 소스가 이미 있으면 건드리지 않습니다. AWS에는 아무것도
 만들지 않습니다. CloudTrail은 RunReveal의 CloudFormation 템플릿을 먼저 배포한 뒤(버킷, SNS topic,
